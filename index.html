@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+    
+    <div class="calculator">
+        <div class="calculator-header">
+            <h1 class="calculator-title">NEON CALC</h1>
+            <div class="power-indicator"></div>
+        </div>
+        
+        <div class="display">
+            <div class="display-glow"></div>
+            <div class="previous-operand" id="previous-operand"></div>
+            <div class="current-operand" id="current-operand">0</div>
+            <div class="display-border"></div>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn btn-clear neon-red" id="clear">
+                <span class="btn-text">C</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-delete neon-orange" id="delete">
+                <span class="btn-text">⌫</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-operator neon-purple" data-operator="÷">
+                <span class="btn-text">÷</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-operator neon-purple" data-operator="×">
+                <span class="btn-text">×</span>
+                <div class="btn-glow"></div>
+            </button>
+            
+            <button class="btn btn-number neon-blue" data-number="7">
+                <span class="btn-text">7</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-number neon-blue" data-number="8">
+                <span class="btn-text">8</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-number neon-blue" data-number="9">
+                <span class="btn-text">9</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-operator neon-purple" data-operator="-">
+                <span class="btn-text">-</span>
+                <div class="btn-glow"></div>
+            </button>
+            
+            <button class="btn btn-number neon-blue" data-number="4">
+                <span class="btn-text">4</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-number neon-blue" data-number="5">
+                <span class="btn-text">5</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-number neon-blue" data-number="6">
+                <span class="btn-text">6</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-operator neon-purple" data-operator="+">
+                <span class="btn-text">+</span>
+                <div class="btn-glow"></div>
+            </button>
+            
+            <button class="btn btn-number neon-blue" data-number="1">
+                <span class="btn-text">1</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-number neon-blue" data-number="2">
+                <span class="btn-text">2</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-number neon-blue" data-number="3">
+                <span class="btn-text">3</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-equals neon-green" id="equals">
+                <span class="btn-text">=</span>
+                <div class="btn-glow"></div>
+            </button>
+            
+            <button class="btn btn-number btn-zero neon-blue" data-number="0">
+                <span class="btn-text">0</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-decimal neon-cyan" data-decimal=".">
+                <span class="btn-text">.</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Animated Background */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at 20% 50%, #120458 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, #8B5CF6 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, #06B6D4 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, #EC4899 0%, transparent 50%),
+                linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+}
+
+.floating-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, #00f5ff, #0080ff);
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(45deg, #ff0080, #ff4080);
+    top: 60%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.shape-3 {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, #80ff00, #40ff80);
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+.shape-4 {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(45deg, #ff8000, #ffff00);
+    top: 10%;
+    right: 30%;
+    animation-delay: 1s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(120deg); }
+    66% { transform: translateY(10px) rotate(240deg); }
+}
+
+/* Calculator Styles */
+.calculator {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 
+        0 0 50px rgba(0, 245, 255, 0.3),
+        0 0 100px rgba(128, 0, 255, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(0, 245, 255, 0.3);
+    max-width: 380px;
+    width: 100%;
+    position: relative;
+}
+
+.calculator::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00f5ff, #8000ff, #ff0080, #00ff80);
+    border-radius: 25px;
+    z-index: -1;
+    animation: borderGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlow {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Calculator Header */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.calculator-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: #00f5ff;
+    text-shadow: 0 0 20px #00f5ff;
+    letter-spacing: 3px;
+}
+
+.power-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #00ff80;
+    box-shadow: 0 0 15px #00ff80;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Display */
+.display {
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: right;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    overflow: hidden;
+}
+
+.display-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+    animation: displayScan 3s linear infinite;
+}
+
+@keyframes displayScan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.display-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background: linear-gradient(45deg, #00f5ff, #8000ff) border-box;
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+.previous-operand {
+    color: rgba(0, 245, 255, 0.7);
+    font-size: 18px;
+    margin-bottom: 8px;
+    min-height: 22px;
+    word-wrap: break-word;
+    word-break: break-all;
+    text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+}
+
+.current-operand {
+    color: #00f5ff;
+    font-size: 36px;
+    font-weight: bold;
+    min-height: 45px;
+    word-wrap: break-word;
+    word-break: break-all;
+    text-shadow: 0 0 20px #00f5ff;
+}
+
+/* Buttons */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.btn {
+    border: none;
+    border-radius: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: 70px;
+    font-family: 'Orbitron', monospace;
+    position: relative;
+    overflow: hidden;
+    background: rgba(20, 20, 20, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 15px;
+}
+
+.btn:hover .btn-glow {
+    opacity: 1;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* Neon Colors */
+.neon-blue {
+    color: #00f5ff;
+    text-shadow: 0 0 10px #00f5ff;
+    border-color: rgba(0, 245, 255, 0.3);
+}
+
+.neon-blue .btn-glow {
+    background: radial-gradient(circle, rgba(0, 245, 255, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.4);
+}
+
+.neon-purple {
+    color: #8000ff;
+    text-shadow: 0 0 10px #8000ff;
+    border-color: rgba(128, 0, 255, 0.3);
+}
+
+.neon-purple .btn-glow {
+    background: radial-gradient(circle, rgba(128, 0, 255, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 30px rgba(128, 0, 255, 0.4);
+}
+
+.neon-green {
+    color: #00ff80;
+    text-shadow: 0 0 10px #00ff80;
+    border-color: rgba(0, 255, 128, 0.3);
+    grid-row: span 2;
+}
+
+.neon-green .btn-glow {
+    background: radial-gradient(circle, rgba(0, 255, 128, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 30px rgba(0, 255, 128, 0.4);
+}
+
+.neon-red {
+    color: #ff0080;
+    text-shadow: 0 0 10px #ff0080;
+    border-color: rgba(255, 0, 128, 0.3);
+}
+
+.neon-red .btn-glow {
+    background: radial-gradient(circle, rgba(255, 0, 128, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 30px rgba(255, 0, 128, 0.4);
+}
+
+.neon-orange {
+    color: #ff8000;
+    text-shadow: 0 0 10px #ff8000;
+    border-color: rgba(255, 128, 0, 0.3);
+}
+
+.neon-orange .btn-glow {
+    background: radial-gradient(circle, rgba(255, 128, 0, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 30px rgba(255, 128, 0, 0.4);
+}
+
+.neon-cyan {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    border-color: rgba(0, 255, 255, 0.3);
+}
+
+.neon-cyan .btn-glow {
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Pressed Animation */
+.btn.pressed {
+    transform: scale(0.95);
+}
+
+.btn.pressed .btn-glow {
+    opacity: 1;
+    animation: pressFlash 0.2s ease;
+}
+
+@keyframes pressFlash {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .btn {
+        height: 60px;
+        font-size: 18px;
+    }
+    
+    .current-operand {
+        font-size: 30px;
+    }
+    
+    .previous-operand {
+        font-size: 16px;
+    }
+    
+    .calculator-title {
+        font-size: 20px;
+    }
+}
+
+/* Additional glow effects */
+@keyframes neonPulse {
+    0%, 100% { 
+        box-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+    }
+    50% { 
+        box-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+    }
+}
